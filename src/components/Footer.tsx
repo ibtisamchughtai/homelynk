@@ -47,7 +47,7 @@ export default function Footer() {
       <Reveal className="container-page overflow-hidden">
         <p
           aria-hidden="true"
-          className="-mb-[0.18em] px-[0.1em] bg-gradient-to-b from-line to-transparent bg-clip-text text-center font-display text-[clamp(3.5rem,17vw,14rem)] leading-none font-extrabold tracking-[-0.06em] text-transparent select-none"
+          className="-mb-[0.18em] px-[0.1em] bg-gradient-to-b from-line to-transparent bg-clip-text text-center font-display text-[clamp(3.15rem,15.3vw,12.6rem)] leading-none font-extrabold tracking-[-0.06em] text-transparent select-none"
         >
           {site.name}
         </p>
