@@ -44,6 +44,31 @@ export default function Home() {
 
   return (
     <>
+      <section aria-labelledby="services-title" className="container-page pt-10 pb-16 sm:pt-16 sm:pb-20">
+        <Reveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <h2 id="services-title" className="max-w-[16ch] text-4xl leading-[1.05] font-bold sm:text-5xl">
+            Book trusted pros for every corner of home.
+          </h2>
+          <p className="max-w-sm text-muted">Cleaning, repairs and more, from people who live and work nearby.</p>
+        </Reveal>
+        <Stagger as="ul" stagger={0.12} className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          {services.map((service) => (
+            <StaggerItem as="li" key={service.slug}>
+              <TiltCard className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-line ring-1 ring-transparent transition-shadow duration-500 group-hover:shadow-[0_24px_60px_-24px_var(--color-lynk-deep)] group-hover:ring-lynk-deep/40">
+                <ServiceImage
+                  slug={service.slug}
+                  alt={service.title}
+                  className="transition-[scale] duration-700 ease-out group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-paper/70 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+              </TiltCard>
+              <h3 className="mt-4 text-xl font-semibold tracking-tight">{service.title}</h3>
+              <p className="mt-1 text-muted">{service.blurb}</p>
+            </StaggerItem>
+          ))}
+        </Stagger>
+      </section>
+
       <div ref={heroRef} className="relative isolate">
         <Aurora />
         <section className="container-page grid items-center gap-12 pt-10 pb-8 sm:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-8">
@@ -92,31 +117,6 @@ export default function Home() {
       </div>
 
       <Marquee />
-
-      <section aria-labelledby="services-title" className="container-page mt-20 sm:mt-28">
-        <Reveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <h2 id="services-title" className="max-w-[16ch] text-4xl leading-[1.05] font-bold sm:text-5xl">
-            Book trusted pros for every corner of home.
-          </h2>
-          <p className="max-w-sm text-muted">Cleaning, repairs and more, from people who live and work nearby.</p>
-        </Reveal>
-        <Stagger as="ul" stagger={0.12} className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-          {services.map((service) => (
-            <StaggerItem as="li" key={service.slug}>
-              <TiltCard className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-line ring-1 ring-transparent transition-shadow duration-500 group-hover:shadow-[0_24px_60px_-24px_var(--color-lynk-deep)] group-hover:ring-lynk-deep/40">
-                <ServiceImage
-                  slug={service.slug}
-                  alt={service.title}
-                  className="transition-[scale] duration-700 ease-out group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-paper/70 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-              </TiltCard>
-              <h3 className="mt-4 text-xl font-semibold tracking-tight">{service.title}</h3>
-              <p className="mt-1 text-muted">{service.blurb}</p>
-            </StaggerItem>
-          ))}
-        </Stagger>
-      </section>
 
       <section aria-labelledby="why-title" className="container-page mt-24 sm:mt-32">
         <Reveal className="relative isolate grid gap-12 overflow-hidden rounded-[2rem] bg-panel p-6 ring-1 ring-line-soft sm:p-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
