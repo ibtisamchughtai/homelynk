@@ -11,6 +11,25 @@ const page = (load: () => Promise<{ default: ComponentType }>) => ({
   Component: async () => (await load()).default,
 })
 
+// After a new deploy, a tab opened on the old version asks for page files
+// that no longer exist. Reload once to pick up the new version instead of
+// showing an error. The timestamp guard stops a reload loop if the file is
+// genuinely missing.
+window.addEventListener('vite:preloadError', (event) => {
+  const key = 'homelynk:chunk-reload'
+  let last = 0
+  try {
+    last = Number(sessionStorage.getItem(key)) || 0
+    sessionStorage.setItem(key, String(Date.now()))
+  } catch {
+    // Storage blocked: still reload, the guard just can't apply.
+  }
+  if (Date.now() - last > 10_000) {
+    event.preventDefault()
+    window.location.reload()
+  }
+})
+
 const router = createBrowserRouter([
   {
     path: '/',
